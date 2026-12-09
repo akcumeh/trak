@@ -10,6 +10,15 @@ type Props = {
     onSelect: (option: string) => void;
 };
 
+/**
+ * 
+ * @param label the name of this form input, as shown to the user
+ * @param value the variable this input fills in
+ * @param options pass in an array of strings that will be displayed as the options to the user
+ * @param onSelect callback when an option is picked (usually set[Value])
+ * 
+ * @returns a React Native list selection form input component
+ */
 export function SelectField({ label, value, options, onSelect }: Props) {
     const [isOpen, setIsOpen] = useState(false);
     const [query, setQuery] = useState("");

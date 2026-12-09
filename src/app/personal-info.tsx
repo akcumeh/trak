@@ -6,31 +6,34 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { TextField } from "@/components/text-field";
 import { useAuth } from "@/context/auth";
 import { SelectField } from "@/components/select-field";
+import { ImgUpload  } from "@/components/img-upload";
+
+const titles = [
+    "BU Director Value",
+    "Tax Officer",
+    "Accountant",
+    "Trust Administrator",
+    "Team Lead",
+    "Manager TADC",
+    "Software Engineer",
+    "CFO",
+    "CTO",
+];
+
+const locations = [
+    "Lagos, Nigeria",
+    "Abuja, Nigeria",
+    "Port Harcourt, Nigeria",
+];
 
 export default function PersonalInfo() {
     const { signUp } = useAuth();
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [photo, setPhoto] = useState<string | null>(null)
 
     const isValid = firstName.trim() !== "" && lastName.trim() !== "";
 
-    const titles = [
-        "BU Director Value",
-        "Tax Officer",
-        "Accountant",
-        "Trust Administrator",
-        "Team Lead",
-        "Manager TADC",
-        "Software Engineer",
-        "CFO",
-        "CTO",
-    ];
-
-    const locations = [
-        "Lagos, Nigeria",
-        "Abuja, Nigeria",
-        "Port Harcourt, Nigeria",
-    ];
 
     const [title, setTitle] = useState("");
     const [location, setLocation] = useState("");
@@ -68,6 +71,13 @@ export default function PersonalInfo() {
                         <TextField label="Employee Type" value="Full Time" readOnly />
                         <TextField label="Employee ID" value="123456GD" readOnly />
                     </View>
+
+                    {/* Image Uploader */}
+                    <ImgUpload
+                        label="Upload an image"
+                        uri={photo}
+                        onPick={setPhoto}
+                    />
 
                     {/* list selection input field for Professional Title */}
                     <SelectField
