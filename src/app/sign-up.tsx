@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { PwdField } from "@/components/pwd-field";
-import { useAuth } from "@/context/auth";
+import { router } from "expo-router";
 
 const languages = [
     { code: "ENG", name: "English" },
@@ -20,7 +20,6 @@ const languages = [
 ];
 
 export default function SignUp() {
-    const { signUp } = useAuth();
     const [email, setEmail] = useState("");
     const [pwd, setPwd] = useState("");
     const [confirmPwd, setConfirmPwd] = useState("");
@@ -104,13 +103,13 @@ export default function SignUp() {
                     <Pressable
                         style={[styles.button, !isValid && styles.buttonDisabled]}
                         disabled={!isValid}
-                        onPress={signUp}
+                        onPress={() => router.push("/personal-info")}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !isValid }}
                     >
                         <Text style={styles.buttonText}>Continue</Text>
                     </Pressable>
-                    <Text style={styles.footer}>© 2026 Trak</Text>
+                    <Text style={styles.footer}>&copy; 2026 Trak</Text>
                 </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>

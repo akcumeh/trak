@@ -15,6 +15,7 @@ function RootNavigator() {
             </Stack.Protected>
             <Stack.Protected guard={!token}>
                 <Stack.Screen name="sign-up" />
+                <Stack.Screen name="personal-info" />
             </Stack.Protected>
         </Stack>
     )
